@@ -3,6 +3,21 @@
 Historial de versiones del tema **Pirulug Blog** (`wp-theme-pirulug-blog`).
 El proyecto utiliza el formato de versionado `AAAA-MM-NN` (año, mes y número de cambio mensual que se reinicia en `01` cada mes).
 
+## [2026-11-03] - 2026-11-24 13:40
+
+- **Responsable:** pirulug
+- **Archivos modificados:** `VERSION`, `CHANGELOG.md`, `README.md`, `style.css`, `functions.php`, `inc/customizer.php`, `js/customizer.js`, `js/script.js`, `css/style.css`, `header.php`, `index.php`, `search.php`, `single.php`
+
+### Added
+- Panel completo **Personalizacion Pirulug Blog** en el Personalizador de WordPress (`inc/customizer.php`) con vista previa en vivo (`js/customizer.js`).
+- Personalización independiente de colores para **Modo Claro** y **Modo Oscuro** (acento, fondos, paneles, cabeceras, texto, títulos, bordes, navegación, botones y pie de página).
+- Selector de fuentes (cuerpo, encabezados y título del sitio) con carga dinámica de Google Fonts, tamaño de fuente base y redondeado de bordes.
+- Soporte para logo personalizado (`custom-logo`), modo de color inicial (`auto` / `light` / `dark`), toggles de visibilidad en cabecera, portada y entradas, ancho máximo del contenedor, ancho de sidebars y caja destacada editable.
+
+### Changed
+- Refactorización de la configuración del Personalizador desde `functions.php` hacia el módulo dedicado `inc/customizer.php`.
+- Sustitución de `@import` estático de Google Fonts en `css/style.css` por carga dinámica según las fuentes seleccionadas y variables CSS (`--pr-font-*`, `--pr-radius`, `--pr-container-max-width`, `--pr-sidebar-width`).
+
 ## [2026-11-02] - 2026-11-24 13:18
 
 - **Responsable:** pirulug

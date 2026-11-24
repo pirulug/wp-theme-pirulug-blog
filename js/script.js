@@ -78,6 +78,9 @@ function getPreferredTheme() {
   if (saved) {
     return saved;
   }
+  if (window.pirulugDefaultTheme === "dark" || window.pirulugDefaultTheme === "light") {
+    return window.pirulugDefaultTheme;
+  }
   return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
     ? "dark"
     : "light";

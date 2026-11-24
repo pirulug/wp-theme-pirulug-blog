@@ -98,7 +98,7 @@
               <?php the_post_thumbnail("large", array("class" => "pr-news-image")); ?>
             </a>
           <?php endif; ?>
-          <p><?php echo wp_trim_words(get_the_excerpt(), 45); ?></p>
+          <p><?php echo wp_trim_words(get_the_excerpt(), absint(get_theme_mod("pirulug_excerpt_words", 45))); ?></p>
         </div>
         <div class="pr-news-actions">
           <?php

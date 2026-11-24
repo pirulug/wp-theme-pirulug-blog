@@ -7,6 +7,7 @@
   <aside class="pr-left-sidebar">
 
     <!-- FILTRO DE BUSQUEDA AVANZADO -->
+    <?php if (get_theme_mod("pirulug_show_left_filter", true)) : ?>
     <div class="pr-panel">
       <div class="pr-panel-header">
         <span>Filtro de Contenido</span>
@@ -41,8 +42,10 @@
         </form>
       </div>
     </div>
+    <?php endif; ?>
 
     <!-- LANZAMIENTOS RAPIDOS (ULTIMOS ARTICULOS) -->
+    <?php if (get_theme_mod("pirulug_show_recent_releases", true)) : ?>
     <div class="pr-panel">
       <div class="pr-panel-header">
         <span>Ultimos Lanzamientos</span>
@@ -50,7 +53,7 @@
       <div class="pr-panel-body" style="padding: 5px;">
         <?php
         $recent_posts = new WP_Query(array(
-          "posts_per_page" => 5,
+          "posts_per_page" => absint(get_theme_mod("pirulug_recent_releases_count", 5)),
           "post_status"    => "publish"
         ));
         if ($recent_posts->have_posts()) :
@@ -69,14 +72,17 @@
         ?>
       </div>
     </div>
+    <?php endif; ?>
 
     <!-- SPOTLIGHT / ARTICULO DESTACADO -->
+    <?php if (get_theme_mod("pirulug_show_spotlight", true)) : ?>
     <div class="pr-spotlight-box">
-      <h3>Destacado Pirulug Tech</h3>
+      <h3><?php echo esc_html(get_theme_mod("pirulug_spotlight_title", "Destacado Pirulug Tech")); ?></h3>
       <p style="margin: 5px 0 0 0; line-height: 1.5;">
-        Bienvenido a nuestro portal de tecnologia estilo vintage. Explora noticias, analisis de lenguajes de programacion y optimizacion frontend.
+        <?php echo esc_html(get_theme_mod("pirulug_spotlight_text", "Bienvenido a nuestro portal de tecnologia estilo vintage. Explora noticias, analisis de lenguajes de programacion y optimizacion frontend.")); ?>
       </p>
     </div>
+    <?php endif; ?>
 
   </aside>
 
@@ -97,7 +103,7 @@
               <?php the_post_thumbnail("large", array("class" => "pr-news-image")); ?>
             </a>
           <?php endif; ?>
-          <p><?php echo wp_trim_words(get_the_excerpt(), 45); ?></p>
+          <p><?php echo wp_trim_words(get_the_excerpt(), absint(get_theme_mod("pirulug_excerpt_words", 45))); ?></p>
         </div>
         <div class="pr-news-actions">
           <?php

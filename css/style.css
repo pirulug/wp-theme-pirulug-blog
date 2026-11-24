@@ -1,8 +1,13 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=League+Spartan:wght@100..900&display=swap");
-
 /* VARIABLES DE ESTILO Y PALETA DE COLORES VINTAGE (RETRO DISTROWATCH) */
 :root {
   color-scheme: light;
+  --pr-font-body: "DM Sans", sans-serif;
+  --pr-font-heading: "League Spartan", sans-serif;
+  --pr-font-logo: "Courier New", Courier, monospace;
+  --pr-font-size-base: 14px;
+  --pr-radius: 2px;
+  --pr-container-max-width: 100%;
+  --pr-sidebar-width: 280px;
   --pr-bg-main: #f5f5f5;          /* Neutral light gray */
   --pr-bg-panel: #ffffff;         /* Pure white */
   --pr-bg-header: #e8e8e8;        /* Neutral header gray */
@@ -86,8 +91,8 @@ body {
 body {
   background-color: var(--pr-bg-main);
   color: var(--pr-text-color);
-  font-family: "DM Sans", sans-serif;
-  font-size: 0.9rem;
+  font-family: var(--pr-font-body);
+  font-size: var(--pr-font-size-base);
   /* line-height: 1.5; */
   margin: 0;
   padding: 0;
@@ -109,7 +114,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "League Spartan", sans-serif;
+  font-family: var(--pr-font-heading);
   font-optical-sizing: auto;
 }
 
@@ -208,7 +213,7 @@ header.pr-header {
 }
 
 .pr-header-container {
-  max-width: 100%;
+  max-width: var(--pr-container-max-width);
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
@@ -223,12 +228,18 @@ header.pr-header {
   gap: 12px;
 }
 
+.pr-custom-logo img {
+  max-height: 48px;
+  width: auto;
+  display: block;
+}
+
 .pr-logo-box {
   background-color: var(--pr-primary);
   color: #ffffff;
   font-weight: bold;
   padding: 8px;
-  border-radius: 3px;
+  border-radius: var(--pr-radius);
   border-bottom: 3px solid rgba(0, 0, 0, 0.3);
   text-align: center;
   width: 55px;
@@ -252,7 +263,7 @@ header.pr-header {
   font-size: 20px;
   margin: 0;
   color: var(--pr-secondary);
-  font-family: "Courier New", Courier, monospace;
+  font-family: var(--pr-font-logo);
   font-weight: bold;
   display: block;
 }
@@ -306,7 +317,7 @@ nav.pr-nav {
 }
 
 .pr-nav-container {
-  max-width: 100%;
+  max-width: var(--pr-container-max-width);
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -380,7 +391,7 @@ nav.pr-nav {
 
 /* DISEÑO RESPONSIVO DE COLUMNAS (ESTILO RETRO DISTROWATCH VINTAGE) */
 .pr-main-wrapper {
-  max-width: 100%;
+  max-width: var(--pr-container-max-width);
   margin: 12px auto;
   padding: 0 10px;
   display: grid;
@@ -389,13 +400,13 @@ nav.pr-nav {
 
 /* Home Layout: 3 Columnas */
 .pr-layout-home {
-  grid-template-columns: 280px minmax(0, 1fr) 280px;
+  grid-template-columns: var(--pr-sidebar-width) minmax(0, 1fr) var(--pr-sidebar-width);
   grid-template-areas: "left center right";
 }
 
 /* Post Layout: 2 Columnas */
 .pr-layout-post {
-  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-columns: var(--pr-sidebar-width) minmax(0, 1fr);
   grid-template-areas: "left center";
 }
 
@@ -428,8 +439,9 @@ nav.pr-nav {
   background-color: var(--pr-bg-panel);
   border: 1px solid var(--pr-border-color);
   margin-bottom: 12px;
-  border-radius: 2px;
+  border-radius: var(--pr-radius);
   width: 100%;
+  overflow: hidden;
 }
 
 .pr-panel-header {
@@ -441,7 +453,7 @@ nav.pr-nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: "League Spartan", sans-serif;
+  font-family: var(--pr-font-heading);
 }
 
 .pr-panel-body {
@@ -525,7 +537,7 @@ nav.pr-nav {
   color: var(--pr-spotlight-text);
   padding: 12px;
   margin-bottom: 15px;
-  border-radius: 3px;
+  border-radius: var(--pr-radius);
 }
 
 .pr-spotlight-box h3 {
@@ -539,7 +551,8 @@ nav.pr-nav {
   background-color: var(--pr-bg-panel);
   border: 1px solid var(--pr-border-color);
   margin-bottom: 15px;
-  border-radius: 2px;
+  border-radius: var(--pr-radius);
+  overflow: hidden;
 }
 
 .pr-news-header {
@@ -767,7 +780,7 @@ html[data-theme="dark"] .pr-news-actions span a {
 .pr-distro-header-box {
   background-color: var(--pr-bg-panel);
   border: 1px solid var(--pr-border-color);
-  border-radius: 2px;
+  border-radius: var(--pr-radius);
   padding: 15px;
   margin-bottom: 12px;
 }
@@ -802,8 +815,8 @@ footer.pr-footer {
 }
 
 .pr-footer-container {
-  max-width: 100%;
-  /* margin: 0 auto; */
+  max-width: var(--pr-container-max-width);
+  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 25px;

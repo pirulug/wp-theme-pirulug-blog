@@ -11,6 +11,7 @@
   <?php endif; ?>
   
   <script>
+    window.pirulugDefaultTheme = "<?php echo esc_js(get_theme_mod("pirulug_default_theme_mode", "auto")); ?>";
     (function() {
       function getCookie(name) {
         const nameEQ = name + "=";
@@ -28,7 +29,11 @@
       }
       let theme = getCookie("pr_theme");
       if (theme !== "dark" && theme !== "light") {
-        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        if (window.pirulugDefaultTheme === "dark" || window.pirulugDefaultTheme === "light") {
+          theme = window.pirulugDefaultTheme;
+        } else {
+          theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
       }
       document.documentElement.setAttribute("data-theme", theme);
     })();
@@ -40,24 +45,36 @@
 <body <?php body_class(); ?>>
 
   <!-- BARRA SUPERIOR DE INFORMACION -->
+  <?php if (get_theme_mod("pirulug_show_top_bar", true)) : ?>
   <div class="pr-top-stats-bar">
     <div>
-      <span>Articulos publicados: <strong><?php echo esc_html(number_format_i18n(wp_count_posts()->publish)); ?></strong></span>
-      <span>Visitas hoy: <strong><?php echo esc_html(number_format_i18n(pirulug_get_daily_visits())); ?></strong></span>
+      <?php if (get_theme_mod("pirulug_show_post_count", true)) : ?>
+        <span>Articulos publicados: <strong><?php echo esc_html(number_format_i18n(wp_count_posts()->publish)); ?></strong></span>
+      <?php endif; ?>
+      <?php if (get_theme_mod("pirulug_show_daily_visits", true)) : ?>
+        <span>Visitas hoy: <strong><?php echo esc_html(number_format_i18n(pirulug_get_daily_visits())); ?></strong></span>
+      <?php endif; ?>
     </div>
     <div class="pr-top-stats-bar-links">
       <a href="<?php echo esc_url(home_url("/")); ?>" style="color: var(--pr-primary); font-weight: bold; text-decoration: none;">← Volver a Portada</a>
+      <?php if (get_theme_mod("pirulug_show_theme_toggle", true)) : ?>
       <button type="button" id="pr-theme-toggle" class="pr-theme-toggle-btn" onclick="toggleTheme()" aria-label="Cambiar tema">
         <span>Modo Oscuro</span>
       </button>
+      <?php endif; ?>
     </div>
   </div>
+  <?php endif; ?>
 
   <!-- CABECERA PRINCIPAL -->
   <header class="pr-header">
     <div class="pr-header-container">
       <div class="pr-logo-area">
+        <?php if (has_custom_logo()) : ?>
+          <div class="pr-custom-logo"><?php the_custom_logo(); ?></div>
+        <?php endif; ?>
         <a href="<?php echo esc_url(home_url("/")); ?>" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+          <?php if (!has_custom_logo() && get_theme_mod("pirulug_show_logo_box", true)) : ?>
           <div class="pr-logo-box">
             <?php
             $site_name = get_bloginfo("name");
@@ -73,6 +90,7 @@
             <span class="pr-title-os"><?php echo esc_html($part1); ?></span>
             <span class="pr-title-watch"><?php echo esc_html($part2); ?></span>
           </div>
+          <?php endif; ?>
           <div class="pr-logo-text">
             <?php if (is_front_page() || is_home()) : ?>
               <h1 class="pr-site-title"><?php bloginfo("name"); ?></h1>
@@ -84,12 +102,14 @@
         </a>
       </div>
 
+      <?php if (get_theme_mod("pirulug_show_header_search", true)) : ?>
       <div class="pr-quick-search">
         <form role="search" method="get" action="<?php echo esc_url(home_url("/")); ?>" style="display: flex; gap: 5px; width: 100%;">
           <input type="text" placeholder="Buscar..." name="s" id="pr-header-search" value="<?php echo get_search_query(); ?>">
           <button type="submit">Buscar</button>
         </form>
       </div>
+      <?php endif; ?>
     </div>
   </header>
 
