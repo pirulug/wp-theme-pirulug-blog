@@ -2,8 +2,9 @@
 
 Tema de WordPress con estética retro clásica (inspirado en portales tecnológicos estilo DistroWatch), minimalista y optimizado para blogs personales o sitios de tecnología.
 
-- **Versión actual:** `2026-11-01`
-- **Autor:** [Pirulug](https://pirulug.pw)
+- **Versión actual:** `2026-11-02`
+- **Autor:** [Pirulug](https://pirulug.com)
+- **Licencia:** [MIT](LICENSE)
 - **Text Domain:** `pirulug`
 
 ## Características

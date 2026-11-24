@@ -3,6 +3,18 @@
 Historial de versiones del tema **Pirulug Blog** (`wp-theme-pirulug-blog`).
 El proyecto utiliza el formato de versionado `AAAA-MM-NN` (año, mes y número de cambio mensual que se reinicia en `01` cada mes).
 
+## [2026-11-02] - 2026-11-24 13:18
+
+- **Responsable:** pirulug
+- **Archivos modificados:** `VERSION`, `CHANGELOG.md`, `README.md`, `LICENSE`, `style.css`, `footer.php`, `functions.php`
+
+### Added
+- Licencia MIT en el archivo `LICENSE`, encabezados `License` / `License URI` en `style.css` y referencia en `README.md`.
+- Crédito del autor **Pirulug** con enlace al repositorio en el pie de página (`footer.php` y vista previa selectiva del Personalizador en `functions.php`).
+
+### Fixed
+- Corrección del dominio de `pirulug.pw` a `pirulug.com` en `style.css` (`Theme URI` y `Author URI`) y `README.md`.
+
 ## [2026-11-01] - 2026-11-24 13:09
 
 - **Responsable:** pirulug

@@ -3,7 +3,7 @@
  * Pirulug Theme Functions and Definitions
  */
 
-define("PIRULUG_THEME_VERSION", "2026-11-01");
+define("PIRULUG_THEME_VERSION", "2026-11-02");
 
 function pirulug_theme_setup() {
   // Soporte para titulos dinamicos gestionados por WordPress
@@ -316,7 +316,7 @@ function pirulug_customize_register($wp_customize) {
         $text = get_theme_mod("pirulug_footer_copyright_text", "© {year} {sitename} - WordPress Theme Retro Clasico.");
         $text = str_replace("{year}", date("Y"), $text);
         $text = str_replace("{sitename}", get_bloginfo("name"), $text);
-        return "<div class=\"pr-footer-bottom\"><span>" . esc_html($text) . " | v" . esc_html(PIRULUG_THEME_VERSION) . "</span></div>";
+        return "<div class=\"pr-footer-bottom\"><span>" . esc_html($text) . " | Tema por <a href=\"https://github.com/pirulug/wp-theme-pirulug-blog\" target=\"_blank\" rel=\"noopener noreferrer\">Pirulug</a> | v" . esc_html(PIRULUG_THEME_VERSION) . "</span></div>";
       },
     ));
   }

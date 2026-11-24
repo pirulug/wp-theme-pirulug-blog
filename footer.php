@@ -74,8 +74,9 @@
       $copyright = get_theme_mod("pirulug_footer_copyright_text", "© {year} {sitename} - WordPress Theme Retro Clasico.");
       $copyright = str_replace("{year}", date("Y"), $copyright);
       $copyright = str_replace("{sitename}", get_bloginfo("name"), $copyright);
-      echo esc_html($copyright) . " | v" . esc_html(PIRULUG_THEME_VERSION);
+      echo esc_html($copyright);
       ?>
+      | Tema por <a href="https://github.com/pirulug/wp-theme-pirulug-blog" target="_blank" rel="noopener noreferrer">Pirulug</a> | v<?php echo esc_html(PIRULUG_THEME_VERSION); ?>
     </span>
   </div>
 </footer>
