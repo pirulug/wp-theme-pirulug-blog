@@ -3,6 +3,8 @@
  * Pirulug Theme Functions and Definitions
  */
 
+define("PIRULUG_THEME_VERSION", "2026-11-01");
+
 function pirulug_theme_setup() {
   // Soporte para titulos dinamicos gestionados por WordPress
   add_theme_support("title-tag");
@@ -21,17 +23,20 @@ function pirulug_theme_setup() {
 add_action("after_setup_theme", "pirulug_theme_setup");
 
 function pirulug_theme_scripts() {
+  $theme_dir = get_template_directory();
+  $theme_uri = get_template_directory_uri();
+
   // Cargar la hoja de estilos principal
-  wp_enqueue_style("pirulug-theme-style", get_template_directory_uri() . "/css/style.css", array(), "0.1");
+  wp_enqueue_style("pirulug-theme-style", $theme_uri . "/css/style.css", array(), filemtime($theme_dir . "/css/style.css"));
 
   // Cargar la hoja de estilos para widgets
-  wp_enqueue_style("pirulug-widgets-style", get_template_directory_uri() . "/css/widgets.css", array(), "0.1");
+  wp_enqueue_style("pirulug-widgets-style", $theme_uri . "/css/widgets.css", array("pirulug-theme-style"), filemtime($theme_dir . "/css/widgets.css"));
 
   // Cargar la hoja de estilos para el contenido de los posts
-  wp_enqueue_style("pirulug-wp-post-style", get_template_directory_uri() . "/css/wp.css", array(), "0.1");
+  wp_enqueue_style("pirulug-wp-post-style", $theme_uri . "/css/wp.css", array("pirulug-theme-style"), filemtime($theme_dir . "/css/wp.css"));
 
   // Cargar el script js interactivo al final de la pagina
-  wp_enqueue_script("pirulug-theme-script", get_template_directory_uri() . "/js/script.js", array(), "0.1", true);
+  wp_enqueue_script("pirulug-theme-script", $theme_uri . "/js/script.js", array(), filemtime($theme_dir . "/js/script.js"), true);
 }
 add_action("wp_enqueue_scripts", "pirulug_theme_scripts");
 
@@ -311,10 +316,72 @@ function pirulug_customize_register($wp_customize) {
         $text = get_theme_mod("pirulug_footer_copyright_text", "© {year} {sitename} - WordPress Theme Retro Clasico.");
         $text = str_replace("{year}", date("Y"), $text);
         $text = str_replace("{sitename}", get_bloginfo("name"), $text);
-        return "<div class=\"pr-footer-bottom\"><span>" . esc_html($text) . "</span></div>";
+        return "<div class=\"pr-footer-bottom\"><span>" . esc_html($text) . " | v" . esc_html(PIRULUG_THEME_VERSION) . "</span></div>";
       },
     ));
   }
 }
 add_action("customize_register", "pirulug_customize_register");
+
+/**
+ * Contador de visitas diarias (Visitas hoy)
+ */
+function pirulug_is_bot_request() {
+  if (empty($_SERVER["HTTP_USER_AGENT"])) {
+    return true;
+  }
+  $ua = strtolower($_SERVER["HTTP_USER_AGENT"]);
+  $bots = array("bot", "crawl", "spider", "slurp", "mediapartners", "facebookexternalhit", "whatsapp", "preview", "curl", "wget");
+  foreach ($bots as $bot) {
+    if (strpos($ua, $bot) !== false) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function pirulug_track_daily_visits() {
+  if (
+    is_admin() ||
+    wp_doing_ajax() ||
+    wp_doing_cron() ||
+    (defined("REST_REQUEST") && REST_REQUEST) ||
+    is_feed() ||
+    is_preview() ||
+    is_customize_preview() ||
+    is_404() ||
+    is_robots() ||
+    is_trackback() ||
+    pirulug_is_bot_request()
+  ) {
+    return;
+  }
+
+  $today = current_time("Y-m-d");
+  $data = get_option("pirulug_daily_visits", array());
+
+  if (!is_array($data) || !isset($data["date"]) || $data["date"] !== $today) {
+    $data = array(
+      "date"  => $today,
+      "count" => 1,
+    );
+  } else {
+    $data["count"] = isset($data["count"]) ? (int) $data["count"] + 1 : 1;
+  }
+
+  update_option("pirulug_daily_visits", $data, true);
+}
+add_action("template_redirect", "pirulug_track_daily_visits");
+
+function pirulug_get_daily_visits() {
+  $today = current_time("Y-m-d");
+  $data = get_option("pirulug_daily_visits", array());
+
+  if (is_array($data) && isset($data["date"], $data["count"]) && $data["date"] === $today) {
+    return (int) $data["count"];
+  }
+
+  return 0;
+}
+
 

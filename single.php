@@ -130,7 +130,7 @@
             <div class="pr-panel-body">
               <ul style="margin: 0; padding-left: 15px; line-height: 1.8;">
                 <?php while ($related_query->have_posts()) : $related_query->the_post(); ?>
-                  <li><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a> <span style="color: #888888; font-family: monospace; font-size: 10px;">(<?php echo get_the_date("d-M-Y"); ?>)</span></li>
+                  <li><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a> <span style="color: var(--pr-text-muted); font-family: monospace; font-size: 10px;">(<?php echo get_the_date("d-M-Y"); ?>)</span></li>
                 <?php endwhile; ?>
               </ul>
             </div>

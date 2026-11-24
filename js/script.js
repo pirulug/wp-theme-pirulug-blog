@@ -50,7 +50,7 @@ function setCookie(name, value, days) {
   const date = new Date();
   date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
   const expires = "; expires=" + date.toUTCString();
-  document.cookie = name + "=" + value + expires + "; path=/";
+  document.cookie = name + "=" + encodeURIComponent(value) + expires + "; path=/; SameSite=Lax";
 }
 
 function getCookie(name) {
@@ -62,43 +62,69 @@ function getCookie(name) {
       c = c.substring(1, c.length);
     }
     if (c.indexOf(nameEQ) === 0) {
-      return c.substring(nameEQ.length, c.length);
+      return decodeURIComponent(c.substring(nameEQ.length, c.length));
     }
   }
   return null;
 }
 
-// Aplica el tema guardado o detecta el del sistema (auto)
-function applyTheme() {
-  let theme = getCookie("pr_theme");
-  if (!theme) {
-    theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-  document.documentElement.setAttribute("data-theme", theme);
-  updateThemeButton(theme);
+function getSavedTheme() {
+  const saved = getCookie("pr_theme");
+  return saved === "dark" || saved === "light" ? saved : null;
 }
 
-// Actualiza el texto del boton segun el tema activo
+function getPreferredTheme() {
+  const saved = getSavedTheme();
+  if (saved) {
+    return saved;
+  }
+  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+}
+
+// Aplica el tema guardado o detecta el del sistema (auto)
+function applyTheme(theme) {
+  const activeTheme = theme === "dark" || theme === "light" ? theme : getPreferredTheme();
+  document.documentElement.setAttribute("data-theme", activeTheme);
+  updateThemeButton(activeTheme);
+}
+
+// Actualiza el texto y accesibilidad del boton segun el tema activo
 function updateThemeButton(theme) {
   const themeBtn = document.getElementById("pr-theme-toggle");
   if (themeBtn) {
-    if (theme === "dark") {
-      themeBtn.innerHTML = "<span>Modo Claro</span>";
-    } else {
-      themeBtn.innerHTML = "<span>Modo Oscuro</span>";
-    }
+    const isDark = theme === "dark";
+    themeBtn.innerHTML = isDark ? "<span>☀ Modo Claro</span>" : "<span>☾ Modo Oscuro</span>";
+    themeBtn.setAttribute("aria-pressed", String(isDark));
+    themeBtn.setAttribute("aria-label", isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
   }
 }
 
 // Cambia el tema y guarda en cookies
 function toggleTheme() {
-  const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+  const currentTheme = document.documentElement.getAttribute("data-theme") || getPreferredTheme();
   const newTheme = currentTheme === "dark" ? "light" : "dark";
 
-  document.documentElement.setAttribute("data-theme", newTheme);
+  applyTheme(newTheme);
   setCookie("pr_theme", newTheme, 365);
-  updateThemeButton(newTheme);
 }
 
-// Inicializar el tema al cargar la pagina
-document.addEventListener("DOMContentLoaded", applyTheme);
+// Inicializar el tema al cargar la pagina y escuchar cambios del sistema
+document.addEventListener("DOMContentLoaded", function () {
+  applyTheme();
+
+  if (window.matchMedia) {
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleSystemChange = function (e) {
+      if (!getSavedTheme()) {
+        applyTheme(e.matches ? "dark" : "light");
+      }
+    };
+    if (typeof mediaQuery.addEventListener === "function") {
+      mediaQuery.addEventListener("change", handleSystemChange);
+    } else if (typeof mediaQuery.addListener === "function") {
+      mediaQuery.addListener(handleSystemChange);
+    }
+  }
+});

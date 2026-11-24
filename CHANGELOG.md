@@ -1,0 +1,26 @@
+# Changelog
+
+Historial de versiones del tema **Pirulug Blog** (`wp-theme-pirulug-blog`).
+El proyecto utiliza el formato de versionado `AAAA-MM-NN` (año, mes y número de cambio mensual que se reinicia en `01` cada mes).
+
+## [2026-11-01] - 2026-11-24 13:09
+
+- **Responsable:** pirulug
+- **Archivos modificados:** `VERSION`, `README.md`, `CHANGELOG.md`, `style.css`, `functions.php`, `header.php`, `footer.php`, `index.php`, `search.php`, `single.php`, `css/style.css`, `css/widgets.css`, `css/wp.css`, `js/script.js`
+
+### Added
+- Sistema de versionado centralizado `AAAA-MM-NN` con archivo `VERSION`, constante `PIRULUG_THEME_VERSION`, visualización de la versión en el pie de página, documentación en `README.md` e historial en `CHANGELOG.md`.
+- Contador dinámico de visitas diarias (`pirulug_track_daily_visits` y `pirulug_get_daily_visits`) con reinicio diario por zona horaria de WordPress y filtrado de bots, admin, cron, AJAX y REST.
+- Estilos responsivos y compatibles con modo claro/oscuro en `css/wp.css` para citas, bloques de código, tablas, imágenes alineadas, separadores, botones, columnas y videos/embeds.
+- Escucha en tiempo real de `prefers-color-scheme` en `js/script.js` cuando el usuario no ha definido un tema manual.
+
+### Changed
+- Paleta de variables CSS separada para botones (`--pr-btn-bg`, `--pr-btn-hover`, `--pr-btn-text`), textos secundarios (`--pr-text-muted`), barra superior, código y pie de página, con `color-scheme: light` / `dark`.
+- Carga de estilos y scripts en `functions.php` con versionado automático mediante `filemtime()` para evitar caché obsoleta.
+- Breakpoints responsivos ampliados (`1200px`, `1023px`, `767px`, `479px`) con pistas `minmax(0, 1fr)` y `min-width: 0` para prevenir desbordamiento horizontal.
+
+### Fixed
+- Contraste ilegible en modo oscuro de botones (`pr-theme-toggle-btn`, buscadores, filtros y paginación) al usar `--pr-secondary` como fondo con texto blanco.
+- Menú de navegación en móvil que aplicaba el grid de 2 columnas al contenedor `.pr-nav-container` en lugar de `ul.pr-menu`.
+- Sidebar izquierdo que mantenía `position: sticky` al apilarse debajo del contenido en tablet y móvil.
+- Activación de la clase `.pr-panel-body-filters` en los formularios de filtro de `index.php` y `search.php`, y reemplazo de colores fijos por variables CSS en plantillas.

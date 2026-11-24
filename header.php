@@ -27,8 +27,8 @@
         return null;
       }
       let theme = getCookie("pr_theme");
-      if (!theme) {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      if (theme !== "dark" && theme !== "light") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
       document.documentElement.setAttribute("data-theme", theme);
     })();
@@ -42,13 +42,13 @@
   <!-- BARRA SUPERIOR DE INFORMACION -->
   <div class="pr-top-stats-bar">
     <div>
-      <span>Articulos publicados: <strong><?php echo wp_count_posts()->publish; ?></strong></span>
-      <span>Visitas hoy: <strong>45,102</strong></span>
+      <span>Articulos publicados: <strong><?php echo esc_html(number_format_i18n(wp_count_posts()->publish)); ?></strong></span>
+      <span>Visitas hoy: <strong><?php echo esc_html(number_format_i18n(pirulug_get_daily_visits())); ?></strong></span>
     </div>
     <div class="pr-top-stats-bar-links">
       <a href="<?php echo esc_url(home_url("/")); ?>" style="color: var(--pr-primary); font-weight: bold; text-decoration: none;">← Volver a Portada</a>
-      <button id="pr-theme-toggle" class="pr-theme-toggle-btn" onclick="toggleTheme()">
-        <span>Modo Claro</span>
+      <button type="button" id="pr-theme-toggle" class="pr-theme-toggle-btn" onclick="toggleTheme()" aria-label="Cambiar tema">
+        <span>Modo Oscuro</span>
       </button>
     </div>
   </div>

@@ -33,9 +33,9 @@
 }
 
 .widget_search .search-submit {
-  background-color: var(--pr-secondary);
-  color: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.2);
+  background-color: var(--pr-btn-bg);
+  color: var(--pr-btn-text);
+  border: 1px solid var(--pr-border-color);
   padding: 6px 12px;
   font-family: "League Spartan", sans-serif;
   font-size: 11px;
@@ -48,7 +48,7 @@
 }
 
 .widget_search .search-submit:hover {
-  background-color: var(--pr-secondary-hover);
+  background-color: var(--pr-btn-hover);
 }
 
 /* Calendario */
@@ -56,6 +56,8 @@
   width: 100%;
   border-collapse: collapse;
   margin-top: 8px;
+  table-layout: fixed;
+  font-size: 11px;
 }
 
 .widget_calendar caption {
@@ -64,19 +66,22 @@
   text-align: center;
   font-family: "League Spartan", sans-serif;
   font-size: 12px;
+  color: var(--pr-secondary);
 }
 
 .widget_calendar th {
   background-color: var(--pr-bg-header);
   border: 1px solid var(--pr-border-color);
-  padding: 4px;
+  color: var(--pr-secondary);
+  padding: 4px 2px;
   text-align: center;
   font-weight: bold;
 }
 
 .widget_calendar td {
   border: 1px solid var(--pr-border-color);
-  padding: 4px;
+  color: var(--pr-text-color);
+  padding: 4px 2px;
   text-align: center;
 }
 
@@ -123,6 +128,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .widget_categories ul li:last-child,

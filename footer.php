@@ -3,7 +3,7 @@
   <div class="pr-footer-container">
     <div class="pr-footer-section pr-footer-section-about">
       <h4>Acerca de mi</h4>
-      <p style="margin-top: 0; color: #94a3b8; line-height: 1.6; margin-bottom: 10px;">
+      <p>
         <?php echo esc_html(get_theme_mod("pirulug_footer_about_text", "Hola, soy Pirulug, creador de " . get_bloginfo("name") . ". Apasionado del desarrollo web, el software libre y la tecnologia vintage. Sigueme en mis redes sociales:")); ?>
       </p>
       <ul style="list-style-type: none; padding: 0; margin: 0; display: flex; gap: 10px; flex-wrap: wrap;">
@@ -74,7 +74,7 @@
       $copyright = get_theme_mod("pirulug_footer_copyright_text", "© {year} {sitename} - WordPress Theme Retro Clasico.");
       $copyright = str_replace("{year}", date("Y"), $copyright);
       $copyright = str_replace("{sitename}", get_bloginfo("name"), $copyright);
-      echo esc_html($copyright);
+      echo esc_html($copyright) . " | v" . esc_html(PIRULUG_THEME_VERSION);
       ?>
     </span>
   </div>

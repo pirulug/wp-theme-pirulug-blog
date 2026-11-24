@@ -12,7 +12,7 @@
         <span>Filtro de Contenido</span>
       </div>
       <div class="pr-panel-body">
-        <form method="get" action="<?php echo esc_url(home_url("/")); ?>">
+        <form method="get" action="<?php echo esc_url(home_url("/")); ?>" class="pr-panel-body-filters">
           <div class="pr-filter-group">
             <label for="pr-select-category">Categoria:</label>
             <select name="cat" id="pr-select-category">
@@ -155,7 +155,7 @@
           <span>Sidebar Derecho</span>
         </div>
         <div class="pr-panel-body">
-          <p style="margin: 0; text-align: center; color: #64748b;">Agrega widgets aqui para mostrarlos en la columna derecha.</p>
+          <p style="margin: 0; text-align: center; color: var(--pr-text-muted);">Agrega widgets aqui para mostrarlos en la columna derecha.</p>
         </div>
       </div>
     <?php endif; ?>
