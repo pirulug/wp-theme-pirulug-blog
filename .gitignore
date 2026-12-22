@@ -1,0 +1,33 @@
+# Publicación Pirulug
+.publi/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Logs y archivos temporales
+*.log
+error_log
+debug.log
+*.tmp
+*.bak
+
+# Dependencias y entorno local
+node_modules/
+vendor/
+.env
+.env.local
+
+# Empaquetados / releases locales
+*.zip
+*.tar.gz
